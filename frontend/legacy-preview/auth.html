@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#090d12" />
+    <title>Sign in — Smart Helmet</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./auth.css" />
+    <script type="module" src="./auth.js"></script>
+  </head>
+  <body class="auth-page">
+    <main class="auth-layout">
+      <section class="auth-art" aria-label="Smart Helmet safety system introduction">
+        <a class="auth-brand" href="./index.html"><span class="brand-mark"><svg viewBox="0 0 32 32"><path d="M5 17.5a11 11 0 0 1 22 0v3H5v-3Z"/><path d="M8 20.5v3h16v-3M11 12.5c1.4-1.8 3-2.7 5-2.7"/></svg></span><span class="brand-copy"><strong>smart<span>helmet</span></strong><small>RIDER SAFETY SYSTEM</small></span></a>
+        <div class="art-content">
+          <span class="art-kicker"><i></i> SAFETY, CONNECTED</span>
+          <h1>Every ride.<br /><em>A little safer.</em></h1>
+          <p>Your helmet's safety status, sensor insights, and emergency tools — together in one place.</p>
+          <div class="helmet-visual" aria-hidden="true"><div class="visual-glow"></div><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="helmet-shape"><div class="helmet-shell"></div><div class="helmet-visor"></div><div class="helmet-light"></div></div><span class="visual-tag tag-top"><i></i> RIDER PROTECTED</span><span class="visual-tag tag-bottom"><b>01</b> SAFETY SYSTEM ONLINE</span></div>
+        </div>
+        <div class="art-footer"><span>SMART HELMET <i>•</i> SAFETY SYSTEM</span><span>BUILT FOR THE RIDE AHEAD</span></div>
+      </section>
+      <section class="auth-form-side">
+        <a class="back-link" href="./index.html"><span>←</span> Back to dashboard</a>
+        <div class="auth-form-wrap">
+          <span class="section-kicker">RIDER ACCOUNT</span>
+          <h2>Welcome back</h2>
+          <p class="auth-subtitle">Sign in to continue to your safety dashboard.</p>
+          <form id="loginForm" novalidate>
+            <label for="userId">User ID</label>
+            <div class="input-wrap"><span class="field-icon">♙</span><input id="userId" name="userId" type="text" autocomplete="username" placeholder="Enter your user ID" required minlength="3" /><span class="field-check" aria-hidden="true">✓</span></div>
+            <div class="field-error" id="userIdError" aria-live="polite"></div>
+            <div class="password-heading"><label for="password">Password</label><a href="#forgot" class="auth-text-link" id="forgotLink">Forgot password?</a></div>
+            <div class="input-wrap"><span class="field-icon lock-icon">⌑</span><input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required minlength="8" /><button class="password-toggle" type="button" id="togglePassword" aria-label="Show password">Show</button></div>
+            <div class="field-error" id="passwordError" aria-live="polite"></div>
+            <div class="form-notice" id="formNotice" role="status" aria-live="polite"></div>
+            <button class="auth-submit" type="submit">Sign in <span>→</span></button>
+          </form>
+          <div class="auth-separator"><span></span><small>OR</small><span></span></div>
+          <button type="button" class="demo-access" id="demoAccess"><span class="demo-symbol">✳</span><span><b>Explore the dashboard</b><small>Open the simulated demo experience</small></span><span class="demo-arrow">↗</span></button>
+          <p class="signup-prompt">New to Smart Helmet? <a href="#register" id="registerLink">Create an account <span>→</span></a></p>
+          <p class="auth-disclaimer"><span>◇</span> Sign-in is a frontend preview. No credentials are sent or stored.</p>
+        </div>
+        <div class="auth-mobile-foot">SMART HELMET <i>•</i> SAFETY SYSTEM</div>
+      </section>
+    </main>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

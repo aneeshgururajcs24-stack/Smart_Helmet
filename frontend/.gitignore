@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Environment secrets (never commit real .env files)
+.env
+.env.local
+
+# Native build artifacts
+android/app/build/
+android/.gradle/
+ios/App/Pods/
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+*.log

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#090d12" />
+    <meta name="description" content="Smart Helmet rider safety dashboard demo" />
+    <title>Smart Helmet — Rider dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <a class="brand" href="#home" aria-label="Smart Helmet home">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M5 17.5a11 11 0 0 1 22 0v3H5v-3Z"/><path d="M8 20.5v3h16v-3M11 12.5c1.4-1.8 3-2.7 5-2.7"/></svg></span>
+          <span class="brand-copy"><strong>smart<span>helmet</span></strong><small>RIDER SAFETY SYSTEM</small></span>
+        </a>
+        <div class="nav-label">WORKSPACE</div>
+        <nav class="nav-list">
+          <a class="nav-item active" href="#home" data-page="Home"><span class="nav-icon">⌂</span><span>Overview</span></a>
+          <a class="nav-item" href="#ride" data-page="Ride"><span class="nav-icon">◷</span><span>Ride</span></a>
+          <a class="nav-item" href="#history" data-page="History"><span class="nav-icon">▤</span><span>Ride history</span></a>
+          <a class="nav-item" href="#contacts" data-page="Contacts"><span class="nav-icon">♧</span><span>Emergency contacts</span></a>
+        </nav>
+        <div class="sidebar-spacer"></div>
+        <div class="help-card">
+          <span class="help-orbit">✳</span>
+          <strong>Ride safe out there.</strong>
+          <p>Your helmet status at a glance, every ride.</p>
+          <button class="text-button" id="helpButton">How it works <span>↗</span></button>
+        </div>
+        <a class="nav-item profile-link" href="#profile" data-page="Profile"><span class="avatar">AK</span><span class="profile-copy"><b>Aneesh Kulkarni</b><small>Rider profile</small></span><span class="more">···</span></a>
+      </aside>
+
+      <main class="main-content" id="home">
+        <header class="topbar">
+          <div class="mobile-brand"><span class="brand-mark small-mark">✳</span><b>smart<span>helmet</span></b></div>
+          <div class="breadcrumbs"><span>Workspace</span><span class="crumb-sep">/</span><b id="currentSection">Overview</b></div>
+          <div class="top-actions">
+            <span class="demo-pill"><i></i> DEMO MODE</span>
+            <button class="icon-button notification-button" aria-label="Notifications" title="Notifications"><svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><i class="notification-dot"></i></button>
+            <button class="avatar top-avatar" aria-label="Open rider profile">AK</button>
+          </div>
+        </header>
+
+        <div class="page-wrap">
+          <section class="welcome-row">
+            <div><div class="eyebrow"><span class="live-dot"></span> <span id="todayLabel">TODAY</span></div><h1>Good morning, Aneesh <span class="wave">✳</span></h1><p class="page-subtitle">Your safety overview is looking good. Here's your helmet at a glance.</p></div>
+            <div class="welcome-actions"><button class="sos-button" id="sosButton"><span>!</span> SOS</button><button class="outline-button" id="connectButton"><span class="bluetooth-icon">ᛒ</span><span id="connectLabel">Connect helmet</span><span class="button-arrow">↗</span></button></div>
+          </section>
+
+          <section class="status-strip" aria-label="Helmet connection status">
+            <div class="status-left"><span class="connection-icon"><svg viewBox="0 0 24 24"><path d="m7 7 10 10-5 4V3l5 4L7 17"/></svg></span><div><span class="micro-label">HELMET CONNECTION</span><strong id="connectionText">Not connected</strong></div></div>
+            <div class="status-divider"></div>
+            <div class="status-device"><span class="device-dot" id="deviceDot"></span><span id="deviceDescription">Demo session · no hardware linked</span></div>
+            <div class="status-updated"><span class="micro-label">LAST UPDATE</span><strong id="lastUpdate">Just now</strong></div>
+            <span class="status-tag"><i></i> SIMULATED</span>
+          </section>
+
+          <section class="section-heading"><div><span class="section-kicker">LIVE MONITORING</span><h2>Safety overview</h2></div><button class="quiet-button" id="detailsButton">View diagnostics <span>↗</span></button></section>
+
+          <section class="metric-grid" aria-label="Helmet sensor readings">
+            <article class="metric-card gforce-card">
+              <div class="card-top"><span class="metric-icon cyan-icon">⌁</span><span class="metric-state"><i></i> Normal</span></div>
+              <span class="metric-label">RESULTANT G-FORCE <button class="info-button" title="Simulated resultant acceleration, in g">i</button></span>
+              <div class="metric-value"><strong id="gForce">1.02</strong><span>g</span></div>
+              <div class="sparkline cyan-line"><svg viewBox="0 0 240 48" preserveAspectRatio="none" aria-label="Illustrative demo trend"><path class="spark-fill" d="M0 38 C14 36 18 22 30 27 S48 36 59 30 76 8 89 17 103 36 119 29 139 33 150 21 167 31 180 24 195 29 207 15 222 22 230 15 240 10 V48 H0Z"/><path class="spark-path" d="M0 38 C14 36 18 22 30 27 S48 36 59 30 76 8 89 17 103 36 119 29 139 33 150 21 167 31 180 24 195 29 207 15 222 22 230 15 240 10"/></svg></div>
+              <div class="card-foot"><span>MPU6050 · DEMO</span><span>Last sample <b>now</b></span></div>
+            </article>
+            <article class="metric-card axes-card">
+              <div class="card-top"><span class="metric-icon violet-icon">⊹</span><span class="sample-label">ACCELERATION</span></div>
+              <span class="metric-label">3-AXIS MOVEMENT <button class="info-button" title="Simulated acceleration values">i</button></span>
+              <div class="axis-list">
+                <div class="axis-row"><span class="axis-name"><i class="axis-x">X</i> X-axis</span><strong id="axisX">0.08 <small>g</small></strong><div class="axis-track"><i style="width:31%"></i></div></div>
+                <div class="axis-row"><span class="axis-name"><i class="axis-y">Y</i> Y-axis</span><strong id="axisY">−0.03 <small>g</small></strong><div class="axis-track"><i class="axis-y-fill" style="width:18%"></i></div></div>
+                <div class="axis-row"><span class="axis-name"><i class="axis-z">Z</i> Z-axis</span><strong id="axisZ">0.99 <small>g</small></strong><div class="axis-track"><i class="axis-z-fill" style="width:66%"></i></div></div>
+              </div>
+              <div class="card-foot"><span>UNIT: STANDARD GRAVITY</span><span class="freshness"><i></i> FRESH</span></div>
+            </article>
+            <article class="metric-card helmet-card">
+              <div class="card-top"><span class="metric-icon green-icon">◉</span><span class="state-text good-text">Ready</span></div>
+              <span class="metric-label">HELMET-WEARING STATUS</span>
+              <div class="wear-status"><span class="wear-check">✓</span><div><strong id="wearingStatus">Worn</strong><small>IR sensor · simulated</small></div></div>
+              <div class="wear-footer"><span class="pulse-bars"><i></i><i></i><i></i><i></i><i></i></span><span>Sensor signal <b>Strong</b></span></div>
+            </article>
+            <article class="metric-card alcohol-card">
+              <div class="card-top"><span class="metric-icon amber-icon">◌</span><span class="state-text warning-text">Indicative</span></div>
+              <span class="metric-label">ALCOHOL SENSOR <button class="info-button" title="MQ-3 is not a certified impairment test">i</button></span>
+              <div class="alcohol-status"><span class="alcohol-ring">✓</span><div><strong id="alcoholStatus">No warning</strong><small>MQ-3 · simulated reading</small></div></div>
+              <div class="advisory-note"><span>!</span> Indicative sensor status only. Not a certified impairment test.</div>
+            </article>
+          </section>
+
+          <section class="lower-grid">
+            <article class="panel location-panel">
+              <div class="panel-heading"><div><span class="section-kicker">LOCATION</span><h3>Rider location</h3></div><button class="icon-button map-expand" aria-label="Expand map" title="Expand map">↗</button></div>
+              <div class="map-placeholder" role="img" aria-label="Map preview unavailable in demo mode">
+                <div class="map-grid"></div><div class="map-route route-one"></div><div class="map-route route-two"></div><div class="map-road road-a"></div><div class="map-road road-b"></div><div class="map-road road-c"></div>
+                <span class="map-label map-label-one">INDIRANAGAR</span><span class="map-label map-label-two">100 FT ROAD</span><span class="map-label map-label-three">HAL 2ND STAGE</span><span class="map-label map-label-four">CMH ROAD</span>
+                <span class="map-pin"><i></i><b>DEMO LOCATION</b></span><span class="map-compass">N<br>↑</span><div class="map-unavailable"><span>⌖</span><strong>No live location</strong><small>Connect a helmet or enable phone GPS</small></div>
+                <div class="map-attribution">MAP PREVIEW · NOT TO SCALE</div>
+              </div>
+              <div class="location-footer"><div class="location-source"><span class="source-icon">⌖</span><div><strong>Waiting for GPS fix</strong><small>Location unavailable in demo mode</small></div></div><button class="text-button location-button" id="locationButton">Location details <span>↗</span></button></div>
+            </article>
+            <article class="panel ride-panel">
+              <div class="panel-heading"><div><span class="section-kicker">YOUR ACTIVITY</span><h3>Ride summary</h3></div><span class="period-selector">This week <span>⌄</span></span></div>
+              <div class="ride-chart-wrap"><div class="chart-y-labels"><span>60</span><span>40</span><span>20</span><span>0</span></div><div class="ride-chart"><div class="chart-grid-lines"><i></i><i></i><i></i><i></i></div><div class="chart-bars"><div class="bar-group"><i style="height:28%"></i><i style="height:17%"></i></div><div class="bar-group"><i style="height:45%"></i><i style="height:34%"></i></div><div class="bar-group"><i style="height:37%"></i><i style="height:23%"></i></div><div class="bar-group"><i style="height:68%"></i><i style="height:51%"></i></div><div class="bar-group"><i style="height:54%"></i><i style="height:36%"></i></div><div class="bar-group"><i style="height:82%"></i><i style="height:62%"></i></div><div class="bar-group"><i style="height:40%"></i><i style="height:27%"></i></div></div><div class="chart-x-labels"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div></div></div>
+              <div class="chart-legend"><span><i class="legend-cyan"></i> Distance <b>—</b></span><span><i class="legend-violet"></i> Ride time <b>—</b></span><small>Demo chart · no ride data yet</small></div>
+              <div class="ride-cta"><div><span class="ride-indicator"><i></i></span><div><strong id="rideState">Ready for your next ride</strong><small id="rideHint">Helmet connection required for live monitoring</small></div></div><button class="primary-button" id="rideButton"><span id="rideButtonIcon">▶</span> <span id="rideButtonLabel">Start a ride</span></button></div>
+            </article>
+          </section>
+
+          <footer class="page-footer"><span>SMART HELMET <i>•</i> SAFETY SYSTEM</span><span><i class="footer-shield">◇</i> Readings on this screen are simulated demo data</span></footer>
+        </div>
+      </main>
+    </div>
+
+    <nav class="mobile-nav" aria-label="Mobile navigation"><a class="mobile-nav-item active" href="#home" data-page="Home"><span>⌂</span><small>Home</small></a><a class="mobile-nav-item" href="#ride" data-page="Ride"><span>◷</span><small>Ride</small></a><a class="mobile-nav-item" href="#history" data-page="History"><span>▤</span><small>History</small></a><a class="mobile-nav-item" href="#contacts" data-page="Contacts"><span>♧</span><small>Contacts</small></a></nav>
+
+    <dialog class="app-dialog" id="appDialog"><form method="dialog"><button class="dialog-close" aria-label="Close">×</button></form><div class="dialog-icon" id="dialogIcon">ᛒ</div><span class="section-kicker" id="dialogKicker">DEMO MODE</span><h2 id="dialogTitle">Connect your helmet</h2><p id="dialogMessage">This preview is running without Bluetooth hardware. You can explore the dashboard, but live helmet readings are unavailable.</p><div class="dialog-actions"><button class="outline-button" id="dialogSecondary">Got it</button><button class="primary-button" id="dialogPrimary">Continue in demo</button></div></dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

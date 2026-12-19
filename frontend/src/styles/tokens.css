@@ -1,0 +1,34 @@
+/* Design tokens from UI_UX_DESIGN.md. Change a colour here and the whole app follows. */
+:root {
+  color-scheme: dark;
+
+  --color-bg: #0b0f14;
+  --color-surface: #151c24;
+  --color-surface-raised: #202a35;
+  --color-text: #f4f7fa;
+  --color-muted: #9aa8b6;
+  --color-accent: #38bdf8;
+  --color-success: #22c55e;
+  --color-warning: #f59e0b;
+  --color-danger: #ef4444;
+  --color-border: #2b3744;
+  --color-demo: #c4a1ff;
+
+  --accent-soft: rgba(56, 189, 248, 0.14);
+  --success-soft: rgba(34, 197, 94, 0.14);
+  --warning-soft: rgba(245, 158, 11, 0.14);
+  --danger-soft: rgba(239, 68, 68, 0.14);
+  --demo-soft: rgba(196, 161, 255, 0.14);
+
+  --space: 8px; /* spacing base */
+  --radius-card: 18px;
+  --radius-btn: 14px;
+  --tap: 48px; /* minimum touch target */
+
+  --font: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --nav-h: 68px;
+  --max-w: 480px;
+}
